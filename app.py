@@ -10,7 +10,13 @@ UPLOAD_FOLDER = os.path.join(os.getcwd(), 'uploads')
 RUNS_FOLDER = os.path.join(os.getcwd(), 'runs')
 ALLOWED_EXTENSIONS = { 'pdf' }
 
-app = Flask(__name__)
+# Serve templates from project root and static files (like styles.css) from root
+app = Flask(
+    __name__,
+    template_folder=os.getcwd(),
+    static_folder=os.getcwd(),
+    static_url_path=''  # serve static at root so href="styles.css" works
+)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(RUNS_FOLDER, exist_ok=True)
@@ -49,14 +55,6 @@ def serve_runs(filename):
     return send_from_directory(RUNS_FOLDER, filename)
 
 if __name__ == '__main__':
-    # How to run locally:
-    # 1) Install deps (ideally in a venv):
-    #    pip install flask ultralytics pdf2image opencv-python-headless torch torchvision torchaudio
-    # 2) Windows needs Poppler for pdf2image. Install from:
-    #    https://github.com/oschwartz10612/poppler-windows/releases/ (add bin folder to PATH)
-    # 3) Make sure your model weights exist at B:\S&Sdetect\PREDEFINED_MODEL\best.pt
-    # 4) Start server: python app.py
-    # 5) Open http://127.0.0.1:5000/ and upload a PDF
     app.run(host='0.0.0.0', port=5000, debug=True)
 
 

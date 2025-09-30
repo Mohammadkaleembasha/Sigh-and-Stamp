@@ -2,6 +2,8 @@ from flask import Flask, render_template, request, redirect, url_for, send_from_
 import os
 import uuid
 from werkzeug.utils import secure_filename
+import webbrowser
+from threading import Timer
 
 # Local detection function
 from signatureandstamp import run_detection
@@ -55,6 +57,13 @@ def serve_runs(filename):
     return send_from_directory(RUNS_FOLDER, filename)
 
 if __name__ == '__main__':
+    # Auto-open browser on start
+    def _open_browser():
+        try:
+            webbrowser.open_new('http://127.0.0.1:5000/')
+        except Exception:
+            pass
+    Timer(1.0, _open_browser).start()
     app.run(host='0.0.0.0', port=5000, debug=True)
 
 

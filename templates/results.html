@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detection Results</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Detection Results</h1>
+    <p><strong>Total time:</strong> {{ result.seconds }}s</p>
+    <h2>Total counts</h2>
+    <ul class="totals">
+      {% if result.total_counts %}
+        {% for label, count in result.total_counts.items() %}
+          <li><strong>{{ label }}</strong>: {{ count }}</li>
+        {% endfor %}
+      {% else %}
+        <li>No detections</li>
+      {% endif %}
+    </ul>
+    <h2>Pages</h2>
+    <div class="pages">
+      {% for page in result.pages %}
+      <div class="page">
+        <h3>Page {{ page.index }}</h3>
+        <div class="images">
+          <div>
+            <div class="img-label">Original</div>
+            <img src="/runs/{{ page.image_rel }}" alt="Page {{ page.index }}" />
+          </div>
+          <div>
+            <div class="img-label">Annotated</div>
+            <img src="/runs/{{ page.annotated_rel }}" alt="Annotated Page {{ page.index }}" />
+          </div>
+        </div>
+        <div class="counts">
+          {% if page.counts %}
+            {% for label, count in page.counts.items() %}
+              <span class="chip">{{ label }}: {{ count }}</span>
+            {% endfor %}
+          {% else %}
+            <span class="chip">No detections</span>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <a class="button" href="/">Run another PDF</a>
+    </div>
+  </div>
+</body>
+</html>
+
+

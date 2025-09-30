@@ -1,0 +1,7 @@
+train: B:\S&Sdetect\test\images
+val: B:\S&Sdetect\valid\images
+test: B:\S&Sdetect\test\images
+
+nc: 2
+names: ['signature', 'Stamp']
+
